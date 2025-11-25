@@ -8,6 +8,8 @@ function createGrid(size=16){
         for(let j = 0; j<size; j++){
             let divChild = document.createElement('div');
             divChild.classList.add(`element${j}`);
+            divChild.style.width = `${350/size}px`;
+            divChild.style.height = `${350/size}px`;
             //this event listener makes possible painting in the container 
             divChild.addEventListener('mouseover', (e)=>{
                 e.target.style.backgroundColor = 'blue';
