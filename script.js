@@ -25,10 +25,14 @@ createGrid();
 let actualGridSize =16;
 button.addEventListener('click', ()=>{
     let newGridSize = prompt('Insert the new grid height or width dimension');
-    for(let i =0; i<actualGridSize; i++){
-        let div = document.querySelector(`.row${i}`);
-        div.remove();
+    if(newGridSize>100){
+        alert('The maximum size allowed is 100');
+    }else{
+        for(let i =0; i<actualGridSize; i++){
+            let div = document.querySelector(`.row${i}`);
+            div.remove();
+        }
+        createGrid(newGridSize);
+        actualGridSize = newGridSize;
     }
-    createGrid(newGridSize);
-    actualGridSize = newGridSize;
 })
