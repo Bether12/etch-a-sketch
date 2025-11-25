@@ -1,6 +1,19 @@
 const container = document.querySelector('.container');
 const button = document.querySelector('button');
 
+function increaseOpacity(e){
+    let value = parseFloat(e.target.style.opacity);
+    if(value<1){
+        value+=0.1;
+        e.target.style.opacity = `${value}`;
+        console.log(value);
+    }
+}
+
+function randomColor(e){
+    e.target.style.backgroundColor = `rgb(${Math.floor(Math.random()*255)},${Math.floor(Math.random()*255)},${Math.floor(Math.random()*255)})`;
+}
+
 function createGrid(size=16){
     for(let i = 0; i<size; i++){
         let div = document.createElement('div');
@@ -10,10 +23,10 @@ function createGrid(size=16){
             divChild.classList.add(`element${j}`);
             divChild.style.width = `${350/size}px`;
             divChild.style.height = `${350/size}px`;
+            divChild.style.opacity = '0.1';
             //this event listener makes possible painting in the container 
-            divChild.addEventListener('mouseover', (e)=>{
-                e.target.style.backgroundColor = `rgb(${Math.floor(Math.random()*255)},${Math.floor(Math.random()*255)},${Math.floor(Math.random()*255)})`;
-            })
+            divChild.addEventListener('mouseover', randomColor)
+            divChild.addEventListener('mouseover', increaseOpacity)
             div.appendChild(divChild);
         }
         container.appendChild(div);
@@ -36,3 +49,5 @@ button.addEventListener('click', ()=>{
         actualGridSize = newGridSize;
     }
 })
+
+

@@ -8,7 +8,7 @@ body{
 .container{
     width: 350px;
     height: 350px;
-    background-color: aliceblue;
+    background-color: white;
     border: 5px solid grey;
     display: flex;
     flex-direction: column;
