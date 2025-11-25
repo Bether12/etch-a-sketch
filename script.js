@@ -1,4 +1,5 @@
 const container = document.querySelector('.container');
+const button = document.querySelector('button');
 
 function createGrid(size=16){
     for(let i = 0; i<size; i++){
@@ -19,3 +20,13 @@ function createGrid(size=16){
 }
 
 createGrid();
+let actualGridSize =16;
+button.addEventListener('click', ()=>{
+    let newGridSize = prompt('Insert the new grid height or width dimension');
+    for(let i =0; i<actualGridSize; i++){
+        let div = document.querySelector(`.row${i}`);
+        div.remove();
+    }
+    createGrid(newGridSize);
+    actualGridSize = newGridSize;
+})
