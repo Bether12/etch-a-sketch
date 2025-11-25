@@ -6,7 +6,6 @@ function increaseOpacity(e){
     if(value<1){
         value+=0.1;
         e.target.style.opacity = `${value}`;
-        console.log(value);
     }
 }
 
