@@ -12,7 +12,7 @@ function createGrid(size=16){
             divChild.style.height = `${350/size}px`;
             //this event listener makes possible painting in the container 
             divChild.addEventListener('mouseover', (e)=>{
-                e.target.style.backgroundColor = 'blue';
+                e.target.style.backgroundColor = `rgb(${Math.floor(Math.random()*255)},${Math.floor(Math.random()*255)},${Math.floor(Math.random()*255)})`;
             })
             div.appendChild(divChild);
         }
