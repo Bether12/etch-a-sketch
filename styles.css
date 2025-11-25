@@ -1,4 +1,6 @@
 .container{
+    width: 350px;
+    height: 350px;
     background-color: aliceblue;
     border: 5px solid grey;
     display: flex;
